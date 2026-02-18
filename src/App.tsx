@@ -1,23 +1,9 @@
+import AddDiaryEntryForm from './component/AddDiaryEntryForm';
+
 const App = () => {
 	return (
 		<>
-			<div>
-				<h3>Add new Entry</h3>
-				<p style={{ color: 'red' }}>Error: Incorrect visibility: best ever</p>
-				<p>
-					date <input />
-				</p>
-				<p>
-					visibility <input />
-				</p>
-				<p>
-					weather <input />
-				</p>
-				<p>
-					comment <input />
-				</p>
-				<button type='submit'>add</button>
-			</div>
+			<AddDiaryEntryForm />
 			<div>
 				<h3>Diary Entries</h3>
 				<div>
