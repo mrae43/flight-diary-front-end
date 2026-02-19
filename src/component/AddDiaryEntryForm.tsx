@@ -1,16 +1,38 @@
 import React, { useState } from 'react';
 import type { Visibility, Weather } from '../types/diary';
+import diaryService from '../services/diaryService';
 
-const AddDiaryEntryForm = () => {
+interface AddDiaryEntryFormProps {
+	onAddSuccess: () => void;
+}
+
+const AddDiaryEntryForm = ({ onAddSuccess }: AddDiaryEntryFormProps) => {
 	const [date, setDate] = useState('');
 	const [weather, setWeather] = useState<Weather>('sunny');
 	const [visibility, setVisibility] = useState<Visibility>('great');
 	const [comment, setComment] = useState('');
 	const [errorMessage, setErrorMessage] = useState('');
-	const handleSubmit = (event: React.SubmitEvent) => {
+	const handleSubmit = async (event: React.SubmitEvent) => {
 		event.preventDefault();
-		console.log({ date, weather, visibility, comment });
-		setErrorMessage('Error: Incorrect visibility: best ever');
+		const newEntry = {
+			date,
+			weather,
+			visibility,
+			comment,
+		};
+		try {
+			await diaryService.addNewDiary(newEntry);
+			onAddSuccess();
+			console.log({ date, weather, visibility, comment });
+			setDate('');
+			setComment('');
+		} catch (error: unknown) {
+			if (error instanceof Error) {
+				setErrorMessage('Error: ' + error.message);
+			} else {
+				setErrorMessage('Something went wrong.');
+			}
+		}
 	};
 	return (
 		<div>
