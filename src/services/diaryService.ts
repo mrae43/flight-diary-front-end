@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 import { ApiBaseUrl } from '../constant';
-import type { DiaryEntry } from '../types/diary';
+import type { DiaryEntry, DiaryEntryForms } from '../types/diary';
 
 const getAll = async () => {
 	const { data } = await axios.get<DiaryEntry[]>(`${ApiBaseUrl}/api/diaries`);
