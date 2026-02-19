@@ -9,6 +9,16 @@ const getAll = async () => {
 	return data;
 };
 
+const addNewDiary = async (object: DiaryEntryForms) => {
+	const { data } = await axios.post<DiaryEntry>(
+		`${ApiBaseUrl}/api/diaries`,
+		object,
+	);
+
+	return data;
+};
+
 export default {
 	getAll,
+	addNewDiary,
 };
