@@ -49,25 +49,62 @@ const AddDiaryEntryForm = ({ onAddSuccess }: AddDiaryEntryFormProps) => {
 				</p>
 				<p>
 					visibility{' '}
-					<select
-						value={visibility}
-						onChange={(e) => setVisibility(e.target.value as Visibility)}>
-						<option value='great'>great</option>
-						<option value='good'>good</option>
-						<option value='ok'>ok</option>
-						<option value='poor'>poor</option>
-					</select>
+					<input
+						type='radio'
+						name='great'
+						onChange={() => setVisibility('great')}
+					/>{' '}
+					great
+					<input
+						type='radio'
+						name='good'
+						onChange={() => setVisibility('good')}
+					/>{' '}
+					good
+					<input
+						type='radio'
+						name='ok'
+						onChange={() => setVisibility('ok')}
+					/>{' '}
+					ok
+					<input
+						type='radio'
+						name='poor'
+						onChange={() => setVisibility('poor')}
+					/>{' '}
+					poor
 				</p>
 				<p>
-					weather{' '}
-					<select
-						value={weather}
-						onChange={(e) => setWeather(e.target.value as Weather)}>
-						<option value='sunny'>sunny</option>
-						<option value='rainy'>rainy</option>
-						<option value='cloudy'>cloudy</option>
-						<option value='stormy'>stormy</option>
-					</select>
+					weather sunny
+					<input
+						type='radio'
+						name='sunny'
+						onChange={() => setWeather('sunny')}
+					/>{' '}
+					rainy
+					<input
+						type='radio'
+						name='rainy'
+						onChange={() => setWeather('rainy')}
+					/>{' '}
+					cloudy
+					<input
+						type='radio'
+						name='cloudy'
+						onChange={() => setWeather('cloudy')}
+					/>{' '}
+					stormy
+					<input
+						type='radio'
+						name='stormy'
+						onChange={() => setWeather('stormy')}
+					/>{' '}
+					windy
+					<input
+						type='radio'
+						name='windy'
+						onChange={() => setWeather('windy')}
+					/>{' '}
 				</p>
 				<p>
 					comment{' '}
