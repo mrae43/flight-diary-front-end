@@ -1,4 +1,4 @@
-export type Weather = 'sunny' | 'rainy' | 'cloudy' | 'stormy';
+export type Weather = 'sunny' | 'rainy' | 'cloudy' | 'stormy' | 'windy';
 export type Visibility = 'great' | 'good' | 'ok' | 'poor';
 
 export interface DiaryEntry {
@@ -8,3 +8,5 @@ export interface DiaryEntry {
 	visibility: Visibility;
 	comment?: string;
 }
+
+export type DiaryEntryForms = Omit<DiaryEntry, 'id'>;
